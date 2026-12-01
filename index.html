@@ -111,7 +111,18 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 summary::-webkit-details-marker{display:none}
 summary svg{width:16px;height:16px;transition:transform .3s}
 details[open] summary svg{transform:rotate(180deg)}
-.vgal{padding:0 0 16px}.vgal .gal{display:flex;flex-direction:column;align-items:center;gap:12px;overflow:visible;padding:2px 16px 0}.vgal .gal .gi,.vgal .gal.one .gi{width:86%;height:auto;aspect-ratio:16/9}.veh{padding:0 18px 6px}.vr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.vr:first-child{border-top:0}.vr svg{width:48px;height:auto;flex:none;color:var(--gold)}.vr div{flex:1}.vr b{display:block;font-size:15px;font-weight:600}.vr span{font-size:12px;color:var(--mut)}.vr em{font-style:normal;font-size:15px;font-weight:700;color:var(--gold2);white-space:nowrap}
+.vgal{padding:0 16px 16px}
+.vp{background:#000a38;border:1px solid var(--line)}
+.vp-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 10px}
+.vp-t b{font-size:13px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;text-align:center;flex:1}
+.vp-b{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(255,255,255,.65);color:#fff;cursor:pointer;padding:0}
+.vp-b svg{width:20px;height:20px}.vp-b:active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.vp-s{position:relative;aspect-ratio:16/9;overflow:hidden}
+.vp-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.vp-s img.on{opacity:1}
+.vp-n{display:flex;justify-content:center;gap:7px;padding:10px 0 12px}.vp-n i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3)}.vp-n i.on{background:var(--gold)}
+.vp-f{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:2px solid var(--gold);padding:12px 14px;font-size:13px}
+.vp-f b{color:var(--gold2);font-size:16px;font-weight:700;white-space:nowrap}
+.veh{padding:0 18px 6px}.vr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.vr:first-child{border-top:0}.vr svg{width:48px;height:auto;flex:none;color:var(--gold)}.vr div{flex:1}.vr b{display:block;font-size:15px;font-weight:600}.vr span{font-size:12px;color:var(--mut)}.vr em{font-style:normal;font-size:15px;font-weight:700;color:var(--gold2);white-space:nowrap}
 .route{padding:4px 18px 8px 20px}
 .rp{display:flex;gap:18px;position:relative;padding-bottom:20px}
 .rp:last-child{padding-bottom:6px}
@@ -251,6 +262,7 @@ var D=[
 
 var CT={bs:'Putnička vozila',en:'Passenger cars',de:'Pkw',tr:'Binek araçlar'};
 var VT={bs:'Ponuda vozila',en:'Vehicle offer',de:'Fahrzeugangebot',tr:'Araç seçenekleri'};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vp-b');if(!b)return;var v=b.closest('.vp'),im=v.querySelectorAll('.vp-s img'),dt=v.querySelectorAll('.vp-n i'),i=+v.getAttribute('data-i')||0,n=im.length;if(n<2)return;im[i].classList.remove('on');dt[i].classList.remove('on');i=(i+(+b.getAttribute('data-d'))+n)%n;im[i].classList.add('on');dt[i].classList.add('on');v.setAttribute('data-i',i)});
 var OW={bs:'Cijena za jedan pravac',en:'One-way price',de:'Preis für eine Fahrtrichtung',tr:'Tek yön ücreti'};
 var CASH={bs:['Plaćanje: samo gotovinom (cash only)','Cijene su po vozilu, za jedan pravac.'],en:['Payment: cash only','Prices per vehicle, one way.'],de:['Zahlung: nur Barzahlung (cash only)','Preise pro Fahrzeug, für eine Fahrtrichtung.'],tr:['Ödeme: yalnızca nakit (cash only)','Fiyatlar araç başınadır ve tek yön içindir.']};
 function cs(t){var l=(typeof lang!=='undefined'&&CASH[lang])?lang:'bs';return CASH[l]}
@@ -308,8 +320,12 @@ function dest(d,i){var t=Object.assign({},T[lang],X[lang]),k=d.k;
  var gal=im.length?'<div class="gal'+(im.length==1?' one':'')+'">'+im.map(function(u){return '<div class="gi"><img alt="'+L(d.n)+'" loading="lazy" decoding="async" style="object-position:'+(POS[k]||'50% 50%')+'" src="'+u+'"></div>'}).join('')+'</div>':'';
  var vp=function(c){return (d.p===null||(k=='air'&&c==1))?'':(k=='air'?t.od+' 25':(c?d.p:d.c))+' '+t.km};
  var vr=function(ic,nm,cap,pr){return '<div class="vr">'+ic+'<div><b>'+nm+'</b><span>'+cap+'</span></div>'+(pr?'<em>'+pr+'</em>':'')+'</div>'};
- var vg=function(key,alt){var im=IMG[key]||[];return im.length?'<div class="gal'+(im.length==1?' one':'')+'">'+im.map(function(u){return '<div class="gi"><img alt="'+alt+'" loading="lazy" decoding="async" src="'+u+'"></div>'}).join('')+'</div>':''};
- var veh=[[0,I.car,CT[lang],t.car,t.p14,'vcar'],[1,I.van,t.van,t.van,t.p5,'vvan']].map(function(v){var g=vg(v[5],v[3]);return '<details><summary>'+v[2]+I.dn+'</summary>'+(g?'<div class="vgal">'+g+'</div>':'<div class="veh">'+vr(v[1],v[3],v[4],vp(v[0]))+'</div>')+'</details>'}).join('');
+ var vg=function(key,alt,ttl,cap,pr){var im=IMG[key]||[];if(!im.length)return '';var ar='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+  return '<div class="vp" data-i="0"><div class="vp-t"><button class="vp-b" data-d="-1" aria-label="prev">'+ar+'<path d="m14 6-6 6 6 6"/></svg></button><b>'+ttl+'</b><button class="vp-b" data-d="1" aria-label="next">'+ar+'<path d="m10 6 6 6-6 6"/></svg></button></div>'
+  +'<div class="vp-s">'+im.map(function(u,j){return '<img class="'+(j?'':'on')+'" alt="'+alt+'" loading="lazy" decoding="async" src="'+u+'">'}).join('')+'</div>'
+  +'<div class="vp-n">'+im.map(function(u,j){return '<i class="'+(j?'':'on')+'"></i>'}).join('')+'</div>'
+  +'<div class="vp-f"><span>'+cap+'</span>'+(pr?'<b>'+pr+'</b>':'')+'</div></div>'};
+ var veh=[[0,I.car,CT[lang],t.car,t.p14,'vcar'],[1,I.van,t.van,t.van,t.p5,'vvan']].map(function(v){var g=vg(v[5],v[3],v[3],v[4],vp(v[0]));return '<details><summary>'+v[2]+I.dn+'</summary>'+(g?'<div class="vgal">'+g+'</div>':'<div class="veh">'+vr(v[1],v[3],v[4],vp(v[0]))+'</div>')+'</details>'}).join('');
  var rt=d.r?'<details><summary>'+t.route+I.dn+'</summary><div class="route">'+d.r.map(function(p,j){return '<div class="rp '+(j==0?'s':j==d.r.length-1?'e':'')+'"><i></i><div><b>'+L(p)+'</b>'+(j==0?'<span>'+t.start+'</span>':'')+'</div></div>'}).join('')+'</div><div class="dur"><span>'+t.dur+'</span><b>~'+d.d+'</b></div></details>':'';
  var pill=d.d?'<span class="pill">'+I.ck+'~'+d.d+'</span>':'';
  return '<section class="dest" id="d-'+k+'"><div class="dh rv"><span class="no">'+('0'+(i+1)).slice(-2)+' / 0'+D.length+'</span><em>'+L(d.tl)+'</em><h3>'+L(d.n)+'</h3>'+(d.sub?'<small>'+L(d.sub)+'</small>':'')+pill+'</div>'
