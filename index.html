@@ -325,7 +325,7 @@ function dest(d,i){var t=Object.assign({},T[lang],X[lang]),k=d.k;
   +'<div class="vp-s">'+im.map(function(u,j){return '<img class="'+(j?'':'on')+'" alt="'+alt+'" loading="lazy" decoding="async" src="'+u+'">'}).join('')+'</div>'
   +'<div class="vp-n">'+im.map(function(u,j){return '<i class="'+(j?'':'on')+'"></i>'}).join('')+'</div>'
   +'<div class="vp-f"><span>'+cap+'</span>'+(pr?'<b>'+pr+'</b>':'')+'</div></div>'};
- var veh=[[0,I.car,CT[lang],t.car,t.p14,'vcar'],[1,I.van,t.van,t.van,t.p5,'vvan']].map(function(v){var g=vg(v[5],v[3],v[3],v[4],vp(v[0]));return '<details><summary>'+v[2]+I.dn+'</summary>'+(g?'<div class="vgal">'+g+'</div>':'<div class="veh">'+vr(v[1],v[3],v[4],vp(v[0]))+'</div>')+'</details>'}).join('');
+ var veh=[[0,I.car,CT[lang],t.car,t.p14,'vcar'],[1,I.van,t.van,t.van,t.p5,'vvan']].map(function(v){var g=vg(v[5],v[3],v[3],v[4],vp(v[0]));return '<details data-v="'+v[0]+'"><summary>'+v[2]+I.dn+'</summary>'+(g?'<div class="vgal">'+g+'</div>':'<div class="veh">'+vr(v[1],v[3],v[4],vp(v[0]))+'</div>')+'</details>'}).join('');
  var rt=d.r?'<details><summary>'+t.route+I.dn+'</summary><div class="route">'+d.r.map(function(p,j){return '<div class="rp '+(j==0?'s':j==d.r.length-1?'e':'')+'"><i></i><div><b>'+L(p)+'</b>'+(j==0?'<span>'+t.start+'</span>':'')+'</div></div>'}).join('')+'</div><div class="dur"><span>'+t.dur+'</span><b>~'+d.d+'</b></div></details>':'';
  var pill=d.d?'<span class="pill">'+I.ck+'~'+d.d+'</span>':'';
  return '<section class="dest" id="d-'+k+'"><div class="dh rv"><span class="no">'+('0'+(i+1)).slice(-2)+' / 0'+D.length+'</span><em>'+L(d.tl)+'</em><h3>'+L(d.n)+'</h3>'+(d.sub?'<small>'+L(d.sub)+'</small>':'')+pill+'</div>'
@@ -369,7 +369,8 @@ function render(keep){var t=Object.assign({},T[lang],X[lang]);
  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.onclick=function(){lang=b.getAttribute('data-l');document.documentElement.lang=lang;render(true)}});
  [].forEach.call(document.querySelectorAll('.pcard'),function(c){c.onclick=function(){var kk=c.getAttribute('data-k'),i=+c.getAttribute('data-i');sel[kk]=(sel[kk]===i)?undefined:i;
   [].forEach.call(document.querySelectorAll('.pcard[data-k="'+kk+'"]'),function(x){x.classList.toggle('sel',+x.getAttribute('data-i')===sel[kk])});
-  $('bcta').href=ctaHref(kk)}});
+  $('bcta').href=ctaHref(kk);
+  if(sel[kk]!==undefined){var dv=document.querySelector('#d-'+kk+' details[data-v="'+i+'"]');if(dv){dv.open=true;setTimeout(function(){dv.scrollIntoView({behavior:'smooth',block:'center'})},120)}}}});
  var rv=document.querySelectorAll('.rv');
  if(!('IntersectionObserver' in window)||keep===true||!first){[].forEach.call(rv,function(e){e.classList.add('in')})}
  else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});[].forEach.call(rv,function(e){io.observe(e)})}
