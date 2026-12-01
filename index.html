@@ -88,7 +88,7 @@ h1 em{font-style:normal;font-weight:800;color:var(--gold2)}
 .pcard svg.ic{width:44px;height:26px;color:var(--gold2);transition:color .25s}
 .pcard small{display:block;font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--gold2);text-transform:uppercase;margin-top:10px;transition:color .25s}
 .pcard b.nm{display:block;font-size:14.5px;font-weight:600;margin-top:3px}
-.pcard .am{font-size:35px;font-weight:800;letter-spacing:-.02em;margin-top:12px;line-height:1}
+.pcard .ow{font-size:10.5px;font-weight:500;letter-spacing:.02em;margin-top:6px;opacity:.75;line-height:1.2;white-space:normal}.pcard .am{font-size:35px;font-weight:800;letter-spacing:-.02em;margin-top:12px;line-height:1}
 .pcard .am i{font:700 11px Poppins;margin-left:5px;letter-spacing:.14em;color:var(--gold2);transition:color .25s}
 .pcard .tba{font-size:13px;font-weight:700;letter-spacing:.14em;margin-top:12px;color:var(--gold2)}
 .pcard .rw{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:6px 0;font-size:13px}
@@ -197,10 +197,10 @@ var IMG={"mos": ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgc
 var LOGO='<svg class="logo" role="img" aria-label="MYWAY shuttle" viewBox="-15 -14 718 190"><path d="M0 100 V0 L50 64 L100 0 V100" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(158 0)" d="M0 0 L42 54 L84 0 M42 54 V100" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(300 0)" d="M100 0 V100 L50 36 L0 100 V0" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(458 0)" d="M0 100 L44 0 L88 100 M17 68 H71" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path transform="translate(604 0)" d="M0 0 L42 54 L84 0 M42 54 V100" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="91" r="9.5" fill="#C9A24B"/><circle cx="350" cy="9" r="9.5" fill="#C9A24B"/><text x="362" y="170" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-weight="600" font-size="50" letter-spacing="36" fill="#C9A24B">SHUTTLE</text></svg>';
 var LANGS=[['bs','Bosanski','BS'],['de','Deutsch','DE'],['en','English','EN'],['tr','Türkçe','TR']];
 var T={
-bs:{pick:'Odaberite jezik',hLbl:'Naša ponuda',hTtl:'Odaberite <b>destinaciju</b>',hSub:'Privatno vozilo i privatni vozač, 24/7.',fLbl:'WhatsApp · Telefon',fOpen:'Radno vrijeme – 24/7',back:'Destinacije',pr:'Cijena transfera',car:'Putničko vozilo',van:'Kombi / minivan',p14:'1–4 osobe',p5:'5 i više osoba',pp:' osoba',gal:'Fotografije',about:'O destinaciji',route:'Ruta iz Sarajeva',dur:'Okvirno trajanje',km:'KM',tba:'PO DOGOVORU',cta:'Rezerviši na WhatsAppu',wa:'Poštovanje, želim rezervisati transfer: ',from:'Od',start:'Polazak',hint:'Dodirnite cijenu da odaberete vozilo.',note:'Prototip · opisi i fotografije su privremeni, a trajanje i tačke rute okvirni.'},
-en:{pick:'Select language',hLbl:'Our offer',hTtl:'Choose your <b>destination</b>',hSub:'Private vehicle and private driver, 24/7.',fLbl:'WhatsApp · Phone',fOpen:'Open 24/7',back:'Destinations',pr:'Transfer price',car:'Passenger car',van:'Van / minivan',p14:'1–4 people',p5:'5 or more people',pp:' people',gal:'Photos',about:'About the destination',route:'Route from Sarajevo',dur:'Approx. duration',km:'KM',tba:'ON REQUEST',cta:'Book on WhatsApp',wa:'Hello, I would like to book a transfer: ',from:'From',start:'Start',hint:'Tap a price to choose your vehicle.',note:'Prototype · descriptions and photos are placeholders; durations and route stops are approximate.'},
-de:{pick:'Sprache wählen',hLbl:'Unser Angebot',hTtl:'Wählen Sie Ihr <b>Reiseziel</b>',hSub:'Privates Fahrzeug mit privatem Fahrer, rund um die Uhr.',fLbl:'WhatsApp · Telefon',fOpen:'Rund um die Uhr erreichbar',back:'Reiseziele',pr:'Preis der Fahrt',car:'Pkw',van:'Van / Minibus',p14:'1–4 Personen',p5:'5 oder mehr Personen',pp:' Personen',gal:'Fotos',about:'Über das Reiseziel',route:'Route ab Sarajevo',dur:'Ungefähre Fahrzeit',km:'KM',tba:'AUF ANFRAGE',cta:'Per WhatsApp buchen',wa:'Guten Tag, ich möchte einen Transfer buchen: ',from:'Ab',start:'Start',hint:'Tippen Sie auf einen Preis, um das Fahrzeug zu wählen.',note:'Prototyp · Beschreibungen und Fotos sind vorläufig; Fahrzeiten und Routenpunkte sind ungefähre Angaben.'},
-tr:{pick:'Dil seçin',hLbl:'Teklifimiz',hTtl:'<b>Varış noktanızı</b> seçin',hSub:'Özel araç ve özel şoför, 7/24.',fLbl:'WhatsApp · Telefon',fOpen:'7/24 hizmet',back:'Varış noktaları',pr:'Transfer ücreti',car:'Binek araç',van:'Minibüs / van',p14:'1–4 kişi',p5:'5 veya daha fazla kişi',pp:' kişi',gal:'Fotoğraflar',about:'Varış noktası hakkında',route:'Saraybosna’dan güzergâh',dur:'Tahmini süre',km:'KM',tba:'ANLAŞMAYLA',cta:'WhatsApp’tan rezervasyon',wa:'Merhaba, bir transfer rezervasyonu yapmak istiyorum: ',from:'Başlangıç',start:'Başlangıç noktası',hint:'Aracınızı seçmek için bir fiyata dokunun.',note:'Prototip · açıklamalar ve fotoğraflar geçicidir; süreler ve güzergâh noktaları yaklaşıktır.'}};
+bs:{pick:'Odaberite jezik',hLbl:'Naša ponuda',hTtl:'Odaberite <b>destinaciju</b>',hSub:'Privatno vozilo i privatni vozač, 24/7.',fLbl:'WhatsApp · Telefon',fOpen:'Radno vrijeme – 24/7',back:'Destinacije',pr:'Cijena transfera',car:'Putničko vozilo',van:'Kombi / minivan',p14:'1–4 osobe',p5:'5 i više osoba',pp:' osoba',gal:'Fotografije',about:'O destinaciji',route:'Ruta iz Sarajeva',dur:'Okvirno trajanje',km:'€',tba:'PO DOGOVORU',cta:'Rezerviši na WhatsAppu',wa:'Poštovanje, želim rezervisati transfer: ',from:'Od',start:'Polazak',hint:'Dodirnite cijenu da odaberete vozilo.',note:'Prototip · opisi i fotografije su privremeni, a trajanje i tačke rute okvirni.'},
+en:{pick:'Select language',hLbl:'Our offer',hTtl:'Choose your <b>destination</b>',hSub:'Private vehicle and private driver, 24/7.',fLbl:'WhatsApp · Phone',fOpen:'Open 24/7',back:'Destinations',pr:'Transfer price',car:'Passenger car',van:'Van / minivan',p14:'1–4 people',p5:'5 or more people',pp:' people',gal:'Photos',about:'About the destination',route:'Route from Sarajevo',dur:'Approx. duration',km:'€',tba:'ON REQUEST',cta:'Book on WhatsApp',wa:'Hello, I would like to book a transfer: ',from:'From',start:'Start',hint:'Tap a price to choose your vehicle.',note:'Prototype · descriptions and photos are placeholders; durations and route stops are approximate.'},
+de:{pick:'Sprache wählen',hLbl:'Unser Angebot',hTtl:'Wählen Sie Ihr <b>Reiseziel</b>',hSub:'Privates Fahrzeug mit privatem Fahrer, rund um die Uhr.',fLbl:'WhatsApp · Telefon',fOpen:'Rund um die Uhr erreichbar',back:'Reiseziele',pr:'Preis der Fahrt',car:'Pkw',van:'Van / Minibus',p14:'1–4 Personen',p5:'5 oder mehr Personen',pp:' Personen',gal:'Fotos',about:'Über das Reiseziel',route:'Route ab Sarajevo',dur:'Ungefähre Fahrzeit',km:'€',tba:'AUF ANFRAGE',cta:'Per WhatsApp buchen',wa:'Guten Tag, ich möchte einen Transfer buchen: ',from:'Ab',start:'Start',hint:'Tippen Sie auf einen Preis, um das Fahrzeug zu wählen.',note:'Prototyp · Beschreibungen und Fotos sind vorläufig; Fahrzeiten und Routenpunkte sind ungefähre Angaben.'},
+tr:{pick:'Dil seçin',hLbl:'Teklifimiz',hTtl:'<b>Varış noktanızı</b> seçin',hSub:'Özel araç ve özel şoför, 7/24.',fLbl:'WhatsApp · Telefon',fOpen:'7/24 hizmet',back:'Varış noktaları',pr:'Transfer ücreti',car:'Binek araç',van:'Minibüs / van',p14:'1–4 kişi',p5:'5 veya daha fazla kişi',pp:' kişi',gal:'Fotoğraflar',about:'Varış noktası hakkında',route:'Saraybosna’dan güzergâh',dur:'Tahmini süre',km:'€',tba:'ANLAŞMAYLA',cta:'WhatsApp’tan rezervasyon',wa:'Merhaba, bir transfer rezervasyonu yapmak istiyorum: ',from:'Başlangıç',start:'Başlangıç noktası',hint:'Aracınızı seçmek için bir fiyata dokunun.',note:'Prototip · açıklamalar ve fotoğraflar geçicidir; süreler ve güzergâh noktaları yaklaşıktır.'}};
 var SAR={bs:'Sarajevo',en:'Sarajevo',de:'Sarajevo',tr:'Saraybosna'};
 var END={bs:'Uživajte uz My Way prijevoz.',en:'Enjoy the ride with My Way transfers.',de:'Genießen Sie die Fahrt mit My Way.',tr:'My Way transfer ile keyfini çıkarın.'};
 function N(a,b,c,d){return {bs:a,en:b,de:c,tr:d}}
@@ -216,38 +216,40 @@ var D=[
      'Rides around Sarajevo and the surroundings whenever it suits you, to restaurants, sights or day trips. You agree the time and route with your driver, and the price is on request.',
      'Fahrten in Sarajevo und Umgebung, wann es Ihnen passt – zu Restaurants, Sehenswürdigkeiten oder Ausflugszielen. Zeit und Route vereinbaren Sie mit dem Fahrer, der Preis nach Absprache.',
      'Saraybosna ve çevresinde dilediğiniz zaman restoranlara, gezilecek yerlere veya gezi noktalarına ulaşım. Saat ve güzergâhı şoförle birlikte belirlersiniz, ücret anlaşmaya göre belirlenir.'),r:null},
-{k:'mos',tl:N('Posebna ponuda','Special offer','Sonderangebot','Özel teklif'),n:N('Mostar','Mostar','Mostar','Mostar'),sub:N('Uključuje Jablanicu i Kravice','Includes Jablanica and Kravice','Inklusive Jablanica und Kravice','Jablanica ve Kravice dahil'),p:600,d:'2 h',
- t:N('Dan pun historije i prirode: zaustavljanje u Jablanici, slapovi Kravice i Stari most u Mostaru. Do Mostara se vozite oko dva sata kroz dolinu Neretve.',
-     'A day of history and nature: a stop in Jablanica, the Kravice waterfalls and the Old Bridge in Mostar. The drive to Mostar takes about two hours through the Neretva valley.',
-     'Ein Tag voller Geschichte und Natur: Halt in Jablanica, die Kravice-Wasserfälle und die Alte Brücke in Mostar. Die Fahrt nach Mostar dauert etwa zwei Stunden durch das Neretva-Tal.',
-     'Tarih ve doğayla dolu bir gün: Jablanica’da mola, Kravice şelaleleri ve Mostar’daki Eski Köprü. Mostar’a yolculuk, Neretva vadisi boyunca yaklaşık iki saat sürer.'),
- r:[SAR,'Konjic','Jablanica','Mostar',N('Slapovi Kravice','Kravice waterfalls','Kravice-Wasserfälle','Kravice Şelaleleri')]},
-{k:'spl',tl:N('Hrvatska','Croatia','Kroatien','Hırvatistan'),n:N('Split','Split','Split','Split'),p:750,d:'5 h',
+{k:'mos',tl:N('Posebna ponuda','Special offer','Sonderangebot','Özel teklif'),n:N('Mostar','Mostar','Mostar','Mostar'),sub:N('Uključuje Jablanicu','Includes Jablanica','Inklusive Jablanica','Jablanica dahil'),p:180,c:160,d:'2 h',
+ t:N('Dan pun historije i prirode: zaustavljanje u Jablanici i Stari most u Mostaru. Do Mostara se vozite oko dva sata kroz dolinu Neretve.',
+     'A day of history and nature: a stop in Jablanica and the Old Bridge in Mostar. The drive to Mostar takes about two hours through the Neretva valley.',
+     'Ein Tag voller Geschichte und Natur: Halt in Jablanica und die Alte Brücke in Mostar. Die Fahrt nach Mostar dauert etwa zwei Stunden durch das Neretva-Tal.',
+     'Tarih ve doğayla dolu bir gün: Jablanica’da mola ve Mostar’daki Eski Köprü. Mostar’a yolculuk, Neretva vadisi boyunca yaklaşık iki saat sürer.'),
+ r:[SAR,'Konjic','Jablanica','Mostar']},
+{k:'spl',tl:N('Hrvatska','Croatia','Kroatien','Hırvatistan'),n:N('Split','Split','Split','Split'),p:400,c:380,d:'5 h',
  t:N('Direktna vožnja iz Sarajeva do Splita, oko pet sati kroz planine i dalmatinsko zaleđe. Na kraju vas čekaju Riva, Dioklecijanova palača i more.',
      'A direct drive from Sarajevo to Split, about five hours through the mountains and the Dalmatian hinterland. At the end await the Riva, Diocletian’s Palace and the sea.',
      'Direkte Fahrt von Sarajevo nach Split, etwa fünf Stunden durch Berge und das dalmatinische Hinterland. Am Ziel warten die Riva, der Diokletianpalast und das Meer.',
      'Saraybosna’dan Split’e yaklaşık beş saatlik direkt yolculuk; dağlar ve Dalmaçya iç kesimleri boyunca. Varışta Riva, Diocletian Sarayı ve deniz sizi bekliyor.'),
  r:[SAR,'Konjic','Mostar','Imotski','Split']},
-{k:'kot',tl:N('Crna Gora','Montenegro','Montenegro','Karadağ'),n:N('Kotor','Kotor','Kotor','Kotor'),p:700,d:'5 h',
+{k:'kot',tl:N('Crna Gora','Montenegro','Montenegro','Karadağ'),n:N('Kotor','Kotor','Kotor','Kotor'),p:300,c:280,d:'5 h',
  t:N('Vožnja kroz planinske predjele do Kotora, oko pet sati. Nagrada na kraju puta su stari grad pod zaštitom UNESCO-a i Bokokotorski zaljev.',
      'A drive through mountain scenery to Kotor, about five hours. Your reward at the end is the UNESCO-listed old town and the Bay of Kotor.',
      'Fahrt durch Berglandschaften nach Kotor, etwa fünf Stunden. Der Lohn am Ende: die UNESCO-geschützte Altstadt und die Bucht von Kotor.',
      'Kotor’a dağlık manzaralar içinden yaklaşık beş saatlik yolculuk. Yolun sonunda UNESCO korumasındaki eski şehir ve Kotor Körfezi sizi bekliyor.'),
  r:[SAR,'Foča','Šćepan Polje','Nikšić','Kotor']},
-{k:'bje',tl:N('Olimpijska planina','Olympic mountain','Olympiaberg','Olimpiyat dağı'),n:N('Bjelašnica','Bjelašnica','Bjelašnica','Bjelašnica'),p:150,d:'50 min',
+{k:'bje',tl:N('Olimpijska planina','Olympic mountain','Olympiaberg','Olimpiyat dağı'),n:N('Bjelašnica','Bjelašnica','Bjelašnica','Bjelašnica'),p:100,c:80,d:'50 min',
  t:N('Olimpijska planina na oko 50 minuta vožnje od grada. Zimi vas čekaju uređene ski staze, a ljeti šetnje i planinski pogledi.',
      'An Olympic mountain about 50 minutes’ drive from the city. Groomed ski slopes await in winter; walks and mountain views in summer.',
      'Olympiaberg, etwa 50 Minuten Fahrt von der Stadt entfernt. Im Winter erwarten Sie präparierte Pisten, im Sommer Spaziergänge und Bergpanoramen.',
      'Şehirden yaklaşık 50 dakika uzaklıkta bir Olimpiyat dağı. Kışın bakımlı kayak pistleri, yazın yürüyüşler ve dağ manzaraları sizi bekliyor.'),
  r:[SAR,'Hadžići','Pazarić','Bjelašnica']},
-{k:'jah',tl:N('Olimpijska planina','Olympic mountain','Olympiaberg','Olimpiyat dağı'),n:N('Jahorina','Jahorina','Jahorina','Jahorina'),p:120,d:'40 min',
+{k:'jah',tl:N('Olimpijska planina','Olympic mountain','Olympiaberg','Olimpiyat dağı'),n:N('Jahorina','Jahorina','Jahorina','Jahorina'),p:120,c:100,d:'40 min',
  t:N('Olimpijska planina na oko 40 minuta od Sarajeva, preko Pala. Idealna za skijanje zimi, a ljeti za šetnju i svjež planinski zrak.',
      'An Olympic mountain about 40 minutes from Sarajevo, via Pale. Ideal for skiing in winter, and for walks and fresh mountain air in summer.',
      'Olympiaberg, etwa 40 Minuten von Sarajevo entfernt, über Pale. Ideal zum Skifahren im Winter, im Sommer für Spaziergänge und frische Bergluft.',
      'Saraybosna’dan Pale üzerinden yaklaşık 40 dakika uzaklıkta bir Olimpiyat dağı. Kışın kayak, yazın yürüyüş ve temiz dağ havası için ideal.'),
  r:[SAR,'Lukavica','Pale','Jahorina']}
 ];
-var CASH={bs:['Plaćanje: samo gotovinom (cash only)','Cijene su prikazane za putničko vozilo; cijene za kombi pogledajte u detaljima destinacije.'],en:['Payment: cash only','Prices shown are for a car; see the destination details for van prices.'],de:['Zahlung: nur Barzahlung (cash only)','Angezeigte Preise gelten für den Pkw; Van-Preise finden Sie in den Details.'],tr:['Ödeme: yalnızca nakit (cash only)','Gösterilen fiyatlar binek araç içindir; minibüs fiyatları ayrıntılardadır.']};
+
+var OW={bs:'Cijena za jedan pravac',en:'One-way price',de:'Preis für eine Fahrtrichtung',tr:'Tek yön ücreti'};
+var CASH={bs:['Plaćanje: samo gotovinom (cash only)','Cijene su po vozilu, za jedan pravac.'],en:['Payment: cash only','Prices per vehicle, one way.'],de:['Zahlung: nur Barzahlung (cash only)','Preise pro Fahrzeug, für eine Fahrtrichtung.'],tr:['Ödeme: yalnızca nakit (cash only)','Fiyatlar araç başınadır ve tek yön içindir.']};
 function cs(t){var l=(typeof lang!=='undefined'&&CASH[lang])?lang:'bs';return CASH[l]}
 var X={
 bs:{eye:'Sarajevo · Privatni transferi',h1:'Vaš privatni transfer, <em>od hotela do cilja</em>.',sub:'Privatno vozilo i privatni vozač, 24/7, s unaprijed poznatom cijenom.',seeP:'Pogledaj destinacije',
@@ -277,7 +279,7 @@ var sel={},first=true;
 var POS={air:'50% 45%',loc:'50% 50%',mos:'50% 55%',spl:'50% 60%',kot:'50% 55%',bje:'50% 35%',jah:'50% 55%'};
 function $(i){return document.getElementById(i)}
 function L(o){return typeof o=='string'?o:o[lang]}
-function minp(d){return d.p===null?null:(d.k=='air'?50:d.p-20)}
+function minp(d){return d.p===null?null:(d.k=='air'?25:d.c)}
 function wa(txt){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(txt)}
 var I={
  wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.200-.3.200-.5.100-.7-.3-1.500-.8-2.100-1.400-.6-.6-1-1.200-1.300-1.800-.1-.2 0-.4.100-.5l.4-.5.2-.4c.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.100-.7.300-.2.300-.9.900-.9 2.200s.9 2.500 1 2.700c.1.200 1.800 2.800 4.400 3.900 1.600.7 2.300.7 3.100.6.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg>',
@@ -295,10 +297,10 @@ var I={
 var ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px;height:22px"><path d="m6 9 6 6 6-6"/></svg>';
 function pc(k,i,icon,lbl,name,body){return '<div class="pcard'+(sel[k]===i?' sel':'')+'" data-k="'+k+'" data-i="'+i+'" data-lbl="'+lbl+'" tabindex="0" role="button"><span class="ck"></span>'+icon+'<div><small>'+lbl+'</small><b class="nm">'+name+'</b></div>'+body+'</div>'}
 function dest(d,i){var t=Object.assign({},T[lang],X[lang]),k=d.k;
- var A=function(a){return '<div class="am">'+a+'<i>'+t.km+'</i></div>'},tba='<div class="tba">'+t.tba+'</div>',left,right;
+ var A=function(a){return '<div class="am">'+a+'<i>'+t.km+'</i><div class="ow">'+OW[lang]+'</div></div>'},tba='<div class="tba">'+t.tba+'</div>',left,right;
  if(d.p===null){left=pc(k,0,I.car,t.p14,t.car,tba);right=pc(k,1,I.van,t.p5,t.van,tba)}
- else if(k=='air'){left=pc(k,0,I.car,t.p14,t.car,A(50));right=pc(k,1,I.van,t.p5,t.van,'<div class="rws">'+[[5,60],[6,70],[7,80]].map(function(r){return '<div class="rw"><span>'+r[0]+t.pp+'</span><b>'+r[1]+'<i>'+t.km+'</i></b></div>'}).join('')+'</div>')}
- else{left=pc(k,0,I.car,t.p14,t.car,A(d.p-20));right=pc(k,1,I.van,t.p5,t.van,A(d.p))}
+ else if(k=='air'){left=pc(k,0,I.car,t.p14,t.car,A(25,1));right=pc(k,1,I.van,t.p5,t.van,tba)}
+ else{left=pc(k,0,I.car,t.p14,t.car,A(d.c));right=pc(k,1,I.van,t.p5,t.van,A(d.p))}
  var im=IMG[k]||[];
  var gal=im.length?'<div class="gal'+(im.length==1?' one':'')+'">'+im.map(function(u){return '<div class="gi"><img alt="'+L(d.n)+'" loading="lazy" decoding="async" style="object-position:'+(POS[k]||'50% 50%')+'" src="'+u+'"></div>'}).join('')+'</div>':'';
  var rt=d.r?'<details><summary>'+t.route+I.dn+'</summary><div class="route">'+d.r.map(function(p,j){return '<div class="rp '+(j==0?'s':j==d.r.length-1?'e':'')+'"><i></i><div><b>'+L(p)+'</b>'+(j==0?'<span>'+t.start+'</span>':'')+'</div></div>'}).join('')+'</div><div class="dur"><span>'+t.dur+'</span><b>~'+d.d+'</b></div></details>':'';
