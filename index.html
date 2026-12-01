@@ -111,7 +111,7 @@ summary{list-style:none;cursor:pointer;display:flex;justify-content:space-betwee
 summary::-webkit-details-marker{display:none}
 summary svg{width:16px;height:16px;transition:transform .3s}
 details[open] summary svg{transform:rotate(180deg)}
-.veh{padding:0 18px 6px}.vr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.vr:first-child{border-top:0}.vr svg{width:48px;height:auto;flex:none;color:var(--gold)}.vr div{flex:1}.vr b{display:block;font-size:15px;font-weight:600}.vr span{font-size:12px;color:var(--mut)}.vr em{font-style:normal;font-size:15px;font-weight:700;color:var(--gold2);white-space:nowrap}
+.vgal{padding:0 0 16px}.veh{padding:0 18px 6px}.vr{display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--line)}.vr:first-child{border-top:0}.vr svg{width:48px;height:auto;flex:none;color:var(--gold)}.vr div{flex:1}.vr b{display:block;font-size:15px;font-weight:600}.vr span{font-size:12px;color:var(--mut)}.vr em{font-style:normal;font-size:15px;font-weight:700;color:var(--gold2);white-space:nowrap}
 .route{padding:4px 18px 8px 20px}
 .rp{display:flex;gap:18px;position:relative;padding-bottom:20px}
 .rp:last-child{padding-bottom:6px}
@@ -249,6 +249,7 @@ var D=[
  r:[SAR,'Lukavica','Pale','Jahorina']}
 ];
 
+var CT={bs:'Putnička vozila',en:'Passenger cars',de:'Pkw',tr:'Binek araçlar'};
 var VT={bs:'Ponuda vozila',en:'Vehicle offer',de:'Fahrzeugangebot',tr:'Araç seçenekleri'};
 var OW={bs:'Cijena za jedan pravac',en:'One-way price',de:'Preis für eine Fahrtrichtung',tr:'Tek yön ücreti'};
 var CASH={bs:['Plaćanje: samo gotovinom (cash only)','Cijene su po vozilu, za jedan pravac.'],en:['Payment: cash only','Prices per vehicle, one way.'],de:['Zahlung: nur Barzahlung (cash only)','Preise pro Fahrzeug, für eine Fahrtrichtung.'],tr:['Ödeme: yalnızca nakit (cash only)','Fiyatlar araç başınadır ve tek yön içindir.']};
@@ -307,7 +308,8 @@ function dest(d,i){var t=Object.assign({},T[lang],X[lang]),k=d.k;
  var gal=im.length?'<div class="gal'+(im.length==1?' one':'')+'">'+im.map(function(u){return '<div class="gi"><img alt="'+L(d.n)+'" loading="lazy" decoding="async" style="object-position:'+(POS[k]||'50% 50%')+'" src="'+u+'"></div>'}).join('')+'</div>':'';
  var vp=function(c){return (d.p===null||(k=='air'&&c==1))?'':(k=='air'?t.od+' 25':(c?d.p:d.c))+' '+t.km};
  var vr=function(ic,nm,cap,pr){return '<div class="vr">'+ic+'<div><b>'+nm+'</b><span>'+cap+'</span></div>'+(pr?'<em>'+pr+'</em>':'')+'</div>'};
- var veh='<details><summary>'+VT[lang]+I.dn+'</summary><div class="veh">'+vr(I.car,t.car,t.p14,vp(0))+vr(I.van,t.van,t.p5,vp(1))+'</div></details>';
+ var vg=function(key,alt){var im=IMG[key]||[];return im.length?'<div class="gal'+(im.length==1?' one':'')+'">'+im.map(function(u){return '<div class="gi"><img alt="'+alt+'" loading="lazy" decoding="async" src="'+u+'"></div>'}).join('')+'</div>':''};
+ var veh=[[0,I.car,CT[lang],t.car,t.p14,'vcar'],[1,I.van,t.van,t.van,t.p5,'vvan']].map(function(v){var g=vg(v[5],v[3]);return '<details><summary>'+v[2]+I.dn+'</summary>'+(g?'<div class="vgal">'+g+'</div>':'<div class="veh">'+vr(v[1],v[3],v[4],vp(v[0]))+'</div>')+'</details>'}).join('');
  var rt=d.r?'<details><summary>'+t.route+I.dn+'</summary><div class="route">'+d.r.map(function(p,j){return '<div class="rp '+(j==0?'s':j==d.r.length-1?'e':'')+'"><i></i><div><b>'+L(p)+'</b>'+(j==0?'<span>'+t.start+'</span>':'')+'</div></div>'}).join('')+'</div><div class="dur"><span>'+t.dur+'</span><b>~'+d.d+'</b></div></details>':'';
  var pill=d.d?'<span class="pill">'+I.ck+'~'+d.d+'</span>':'';
  return '<section class="dest" id="d-'+k+'"><div class="dh rv"><span class="no">'+('0'+(i+1)).slice(-2)+' / 0'+D.length+'</span><em>'+L(d.tl)+'</em><h3>'+L(d.n)+'</h3>'+(d.sub?'<small>'+L(d.sub)+'</small>':'')+pill+'</div>'
